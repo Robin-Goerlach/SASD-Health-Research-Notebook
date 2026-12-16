@@ -18,7 +18,7 @@ Die Anwendung muss Daten nicht nur erfassen, sondern kontrolliert importieren, s
 | Scans | Ja | Ja |
 | Markdown/Text | Ja | Ja |
 | CSV für Messwerte | optional | Ja |
-| Excel | Nein | optional |
+| ODS / XLSX für Messwerte | Nein (kein MVP-Blocker) | Ja, frühe Folgeversion |
 | OCR aus Scan | Nein | Ja |
 | Browser/Webclipper | Nein | Ja |
 | FHIR | Nein | Ausblick |
@@ -258,3 +258,13 @@ Zusätzliche auswählbare Exportbereiche:
 Exporte müssen Herkunft und Status erkennbar lassen. Eine eigene Gesprächsnotiz darf nicht so formatiert werden, als sei sie ein offizieller Arztbrief.
 
 Notification-Historie und interne technische Daten werden standardmäßig nicht in fachliche Exporte aufgenommen.
+
+## 17. Strukturierter Messdatenimport – Zielbild (2026-12-16)
+
+Bezug: [Lastenheft](../SASD_Health_Research_Notebook_Lastenheft.md) LH-F-145–149 und [Pflichtenheft](../SASD_Health_Research_Notebook_Pflichtenheft.md) PF-MEA-008–016. Frühe Folgeversion; MVP bleibt unverändert.
+
+Ablauf: Zielprofil und lokale Datei wählen → Parser (ODS/XLSX/CSV) → Blatt/Format und Mapping wählen → temporäre Importkandidaten → Validierung → Dubletten/Konflikte → Vorschau mit Fehlern und Summen → explizite Bestätigung → erneute Prüfung und atomarer Commit → Importhistorie mit Rücknahmevorschau. Mehrere Messungen je Zeile, eigene Zeiten/Einheiten und Anmerkungen unterstützen. Fehlend ist nicht 0; unbekannte Zeiten bleiben unbekannt. Keine stille Korrektur oder automatische medizinische Bewertung.
+
+Herkunft lokal und profilgebunden: Import-ID, Dateihash, Blatt/Zeile/Spalte, Rohwert/-einheit/-zeit, Mapping und Zeitpunkt. Der Hash identifiziert eine Dateiversion, nicht eine Messung; Reimport fortgeschriebener oder umsortierter Tabellen erfordert messwertbezogene Prüfung, keine pauschale Eindeutigkeitsregel nur aus Datum und Wert. Unsichere Treffer und geänderte Werte erfordern Entscheidung. Rücknahme prüft spätere Bearbeitungen/Referenzen und schützt bereits vorhandene Daten. Originale bleiben auch bei Fehler oder Abbruch unverändert. Quellen, Staging und Auditdaten unterliegen Profil-, Aufbewahrungs-, Backup- und Löschregeln; technische Logs bleiben frei von Rohdaten und sensitiven Pfaden.
+
+Tabellen sind nicht vertrauenswürdige Eingaben: keine Makro-/Formelausführung, keine externen Ressourcen, begrenzte Dateigröße/Dekompression/Zeilenanzahl. Nicht eindeutig verfügbare Formelwerte werden zur Prüfung markiert. Spätere Foto-/OCR-, Geräte- und App-Adapter liefern dieselben Kandidaten ohne Umgehung der Bestätigungs- und Datenschutzgrenzen.

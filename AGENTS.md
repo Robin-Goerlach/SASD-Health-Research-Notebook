@@ -408,6 +408,10 @@ A change is complete only when, as applicable:
 - manual UI checks are recorded for behavior that cannot yet be automated;
 - the PR explains remaining known gaps instead of hiding them.
 
+## Planned structured measurement import
+
+When implementing PF-MEA-008–016, keep ODS/XLSX/CSV adapters, mapping, preview, validation, duplicate/conflict detection and import/undo orchestration outside WinForms and separate from medical interpretation. Require explicit target profile and confirmation, preserve raw values and source provenance, never guess missing values or silently overwrite measurements. Reimports must be idempotent for confirmed identical measurements while preserving genuine repeated observations. Commit atomically and protect later edits during undo. Treat files as untrusted: no macros, formula execution, external connections or unbounded decompression. No real health data in fixtures, logs, screenshots or commits. OCR is later and must never commit unconfirmed proposed values. Follow AC-IMP-001–008; no new MVP blocker.
+
 ## Git workflow
 
 Prefer a focused branch and PR per coherent change.

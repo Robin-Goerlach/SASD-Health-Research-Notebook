@@ -270,6 +270,7 @@ Dieses Lastenheft verwendet folgende Prioritäten:
 | Timeline | Chronologischen Verlauf anzeigen | Soll |
 | Arzttermin-Vorbereitung | Fragen, Zusammenfassungen und relevante Dokumente bündeln | Soll |
 | Export | Markdown/PDF/CSV-Exporte für eigene Ablage und Arztgespräche | Soll |
+| Messdatenimport | Strukturierter lokaler Import aus ODS/XLSX/CSV | Soll (Folgeversion) |
 | Laborwerte | Strukturierte Erfassung und Verlauf | Soll |
 | Medikamente | Dokumentation von Medikamenteninformationen und Änderungen | Soll |
 | Datenschutz und Sicherheit | lokale Datenhaltung, Schutz, Backups, optional Verschlüsselung | Muss |
@@ -1255,6 +1256,36 @@ Das System kann Texte aus der Zwischenablage als Notiz oder Quelle erfassen.
 Das System kann später E-Mails oder E-Mail-Anhänge erfassen.
 
 **Priorität:** Später
+
+#### LH-F-145 – Strukturierter Messdatenimport (Health Data Import)
+
+Anwender sollen fortlaufend gepflegte Messprotokolle aus ODS (LibreOffice Calc), XLSX und CSV als strukturierte Einzelmessungen übernehmen können, ohne sie erneut abzutippen. Der Import erfolgt für ein ausdrücklich gewähltes Gesundheitsprofil, auch ohne bestehende Diagnose oder Themenzuordnung. Unterstützt werden mindestens Blutzucker, Körpergewicht, systolischer/diastolischer Blutdruck, Puls, Körpertemperatur und erweiterbare Messgrößen. Eine Tabellenzeile kann mehrere Messungen mit unterschiedlichen Uhrzeiten und Einheiten enthalten.
+
+**Priorität:** Soll (frühe Folgeversion, kein neuer MVP-Blocker); LH-F-146 bis 148 sind bei Umsetzung verbindlich.
+
+#### LH-F-146 – Kontrollierte Übernahme und Datenqualität
+
+Anwender müssen Tabellenblatt, Spalten, Messgrößen, Einheiten, Datum, Uhrzeit und Anmerkungen flexibel zuordnen und eine Vorschau mit verständlichen Fehlern und Warnungen prüfen können. Leere Messfelder bleiben fehlend, nicht 0. Unleserliche, widersprüchliche oder unplausible Angaben werden gekennzeichnet, niemals geraten oder stillschweigend korrigiert. Fehlende Zeitangaben werden nicht erfunden. Die Übernahme gültiger Teilmengen muss ausdrücklich bestätigt werden.
+
+**Priorität:** Muss innerhalb des Importmoduls.
+
+#### LH-F-147 – Wiederholungsimport, Herkunft und Rücknahme
+
+Fortlaufend ergänzte oder umsortierte Tabellen müssen erneut importierbar sein, ohne bereits übernommene Messungen zu verdoppeln. Mögliche Dubletten oder abweichende Werte sind vor Übernahme zu klären; echte wiederholte Messungen dürfen nicht verloren gehen. Jeder Wert muss auf Datei, Importvorgang und Quellposition zurückführbar sein. Originaldateien und Rohwerte bleiben unverändert; Korrekturen sind nachvollziehbar. Anwender können einen Import kontrolliert rückgängig machen, ohne ältere, manuell erfasste oder zwischenzeitlich bearbeitete Daten unbemerkt zu löschen.
+
+**Priorität:** Muss innerhalb des Importmoduls.
+
+#### LH-F-148 – Lokaler und sicherer Messdatenimport
+
+Der vollständige Import muss offline ohne Konto, Cloud, Telemetrie oder externe KI möglich sein. Gesundheitsdaten und Quellinformationen bleiben im gewählten Profil und unter dessen Datenschutz-, Lösch- und Backup-Regeln. Der Import erzeugt keine Diagnose, Therapieempfehlung oder medizinische Bewertung.
+
+**Priorität:** Muss innerhalb des Importmoduls.
+
+#### LH-F-149 – Handschriftliche Messprotokolle digitalisieren
+
+Später sollen Fotos oder Scans handschriftlicher Protokolle als Quelle für Messwertvorschläge dienen. Unsicher erkannte Zahlen, Einheiten und Zeitangaben müssen sichtbar sein; vor Speicherung ist eine manuelle Bestätigung erforderlich. Der Dateiimport bleibt unabhängig davon nutzbar. Geräte- und Gesundheits-App-Adapter sind spätere Erweiterungen.
+
+**Priorität:** Kann / später.
 
 ---
 

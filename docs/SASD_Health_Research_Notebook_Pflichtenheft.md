@@ -368,6 +368,7 @@ Prioritäten:
 | KI | SPÄTER |
 | FHIR | SPÄTER |
 | Geräteimport | SPÄTER |
+| Strukturierter Messdatenimport (ODS/XLSX/CSV) | SOLL (frühe Folgeversion; PF-MEA-008–016) |
 
 ---
 
@@ -589,6 +590,24 @@ Nach Abschluss erzeugt der Wizard ein **Condition-Paket**:
 | PF-MEA-005 | Zeitreihendiagramme sollen später verfügbar sein. | SPÄTER/SOLL | Werte können als Tabelle exportiert werden; Diagramm später. |
 | PF-MEA-006 | Automatische Grenzwertinterpretation ist in V1 ausgeschlossen. | AUSGESCHLOSSEN V1 | Keine Ampel „gefährlich/normal“ ohne ärztliche Konfiguration. |
 | PF-MEA-007 | Geräteimport ist später möglich, aber nicht V1. | SPÄTER | Import-Schnittstellen vorbereitet. |
+
+### 11.9.1 Strukturierter Messdatenimport (Health Data Import)
+
+Frühe Folgeversion (SOLL, kein neuer MVP-Blocker). Bei Auslieferung des Moduls müssen sämtliche MUSS-Modul-Anforderungen erfüllt sein. Bezug: LH-F-145–149, F-047 und F-050; [Importkonzept](export/090_Import_Exportkonzept.md).
+
+| ID | Anforderung | Priorität | Akzeptanzkriterium |
+|---|---|---|---|
+| PF-MEA-008 | Lokale Adapter für ODS, XLSX und CSV; Auswahl des Tabellenblatts bzw. CSV-Trennzeichens, Zeichensatzes und Zahlen-/Datumsformats. | MUSS Modul | Äquivalente synthetische Dateien aller drei Formate ergeben fachlich gleiche Messungen, offline. |
+| PF-MEA-009 | Explizite Wahl des Zielprofils, flexible Zuordnung von Spalten zu Messgröße, Einheit, Datum, Uhrzeit, optionaler Notiz und optionalem Thema; mehrere Werte je Zeile mit eigenen Zeiten; Blutdruckpaar zusammengehörig. | MUSS Modul | Eine Zeile mit Gewicht und Glukose zu unterschiedlichen Uhrzeiten ergibt zwei richtige Messungen. Import ohne Thema möglich; anderes Profil unverändert. |
+| PF-MEA-010 | Vorschau vor Speicherung, Feld-/Zeilenvalidierung, verständliche Fehler und Warnungen. Fehlende Werte nicht als 0 speichern; mehrdeutige Zeiten/Einheiten nicht raten. Auffällige Werte nicht medizinisch bewerten oder automatisch verändern. | MUSS Modul | Abbrechen ändert keine fachlichen Daten. Leere Felder erzeugen keine Messung. Ungültige Zeilen werden ausgeschlossen; explizit bestätigte gültige Teilmenge kann übernommen werden. |
+| PF-MEA-011 | Profilbezogene Dublettenprüfung unabhängig von Dateiname, Hash und Zeilenreihenfolge; bevorzugt stabile Quell-ID, sonst Kandidaten aus Messart, Zeitpräzision, Zeitpunkt, Einheit/Wert und Kontext. Unsichere Treffer auflösen; abweichende Werte nie automatisch überschreiben. | MUSS Modul | Identischer bestätigter Reimport erzeugt keine weiteren Einträge; erweiterte Datei übernimmt nur neue Messungen. Konflikte und legitime Mehrfachmessungen bleiben unterscheidbar. |
+| PF-MEA-012 | Datenherkunft je Messung: Import-ID, lokale Quellenreferenz, Dateihash, Blatt/Zeile/Spalte, Rohwert, ursprüngliche Einheit und Zeitangabe, Mapping und Importzeit. Korrekturen und explizite Umrechnungen sind nachvollziehbar. | MUSS Modul | Herkunft und Originalwert nach Neustart prüfbar; Quelldatei unverändert. |
+| PF-MEA-013 | Importtransaktion mit Ergebnisübersicht (neu, bereits vorhanden, Konflikt, übersprungen/ungültig), Importhistorie und kontrollierter Rücknahme. | MUSS Modul | Simulierter Speicherfehler hinterlässt keine Teilübernahme. Rücknahme entfernt bzw. archiviert ausschließlich unverändert importierte Datensätze nach Vorschau; abhängige oder später bearbeitete Daten werden als Konflikt behandelt. Historie folgt geltenden Löschregeln. |
+| PF-MEA-014 | Sichere lokale Verarbeitung nicht vertrauenswürdiger Dateien ohne Makro-/Formelausführung, externe Links oder unbeschränkte Dekompression; keine sensitiven Rohdaten in technischen Logs oder Telemetrie. | MUSS Modul | Manipulierte, übergroße oder nicht unterstützte Dateien werden kontrolliert abgewiesen; keine externen Verbindungen oder Änderungen der Originaldatei. |
+| PF-MEA-015 | Wiederverwendbare, lokal gespeicherte Zuordnungsprofile, die vor Wiederverwendung überprüft werden. | SOLL | Gespeichertes Mapping nach Neustart für fortgeschriebene Tabelle wählbar und anpassbar. |
+| PF-MEA-016 | Foto-/Scan-Adapter für handschriftliche Messprotokolle mit Unsicherheitsmarkierung und expliziter Prüfung jedes vorgeschlagenen Werts vor Übernahme. | SPÄTER | Unleserlicher Wert wird nicht erfunden oder automatisch gespeichert; bestätigte Vorschläge nutzen dieselbe Importpipeline. |
+
+WinForms ruft Anwendungsdienste für Vorschau, Bestätigung und Rücknahme auf; Parser, Zuordnung, Validierung und Dublettenprüfung liegen nicht in der UI. Finale Prüfung innerhalb der Commit-Transaktion. Parserbibliotheken, Datenbankschema und Versionstermin bleiben der Implementierungsplanung vorbehalten. Ausschließlich synthetische Fixtures; keine privaten Messprotokolle im Repository.
 
 ### 11.10 Medikamente und Maßnahmen
 
