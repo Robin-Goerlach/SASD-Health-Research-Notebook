@@ -320,3 +320,20 @@ Diese Bestätigung betrifft nur den Timeline-2-Teilumfang von PF-TIM-001/003/005
 FR-LIF-001/003 und FR-UI-003. Sie bestätigt weder PF-TIM-002 noch allgemeine
 Lifecycle-, Privacy- oder Release-Gates anderer Module.
 Scope und Prüfliste: [Timeline 2](../development/156_Timeline_Slice_2.md).
+
+## Traceability – Health Data Import (geplant, 2026-12-16)
+
+Geplante, noch nicht implementierte Abnahmetests; ausschließlich synthetische Testdateien. Bezug: LH-F-145–149 / PF-MEA-008–016.
+
+| Test-ID | Anforderung | Prüffall und erwartetes Ergebnis |
+|---|---|---|
+| AC-IMP-001 | PF-MEA-008/009 | Äquivalente ODS/XLSX/CSV-Dateien, Dezimalkomma/-punkt, verschiedene Spaltenreihenfolgen; gleiche fachliche Resultate, eigene Messzeiten je Spalte, optionales Thema, Blutdruckpaar bleibt zusammen. |
+| AC-IMP-002 | PF-MEA-009/010 | Zielprofil A gewählt, B unverändert; Vorschau und Abbruch ohne persistierte Messungen; fehlender Wert nicht 0, fehlende Zeit nicht erfunden, mehrdeutige Einheit und ungültige Zeile markiert. |
+| AC-IMP-003 | PF-MEA-011 | Identischer Reimport, neue Dateiversion mit zusätzlichen Zeilen, Umsortierung; nur neue bestätigte Messungen, keine stillen Überschreibungen. Geänderter Wert und gleichzeitige legitime Mehrfachmessung als auflösbare Fälle. |
+| AC-IMP-004 | PF-MEA-012 | Rohwert, Einheit, Zeitpräzision, Quellposition, Hash und Import-ID nach Neustart abrufbar; Quelldatei unverändert. |
+| AC-IMP-005 | PF-MEA-013 | Fehler während Commit injizieren: keine teilweise Übernahme. Rücknahme schützt vorher vorhandene und später bearbeitete/verknüpfte Messungen. |
+| AC-IMP-006 | PF-MEA-014 | Offline-Import aller Formate; Testdatei mit externem Link/Formel/Makro oder übermäßigem Archivumfang führt nicht zu Ausführung, Netzwerkverkehr oder Ressourcenüberschreitung; keine Rohdaten in Logs. |
+| AC-IMP-007 | PF-MEA-015 | Mapping lokal speichern, erneut öffnen und für veränderte Spaltenstruktur prüfen/anpassen. |
+| AC-IMP-008 | PF-MEA-016 (später) | Synthetischer Scan mit unleserlicher Ziffer; Unsicherheit sichtbar, keine Speicherung ohne Bestätigung. |
+
+Modul-Release-Gate: AC-IMP-001 bis 006 müssen bestehen; AC-IMP-007 bei Umsetzung, AC-IMP-008 für OCR-Erweiterung. Parser-/Mapping-/Validierungs-Unit-Tests und transaktionale Integrations-/Profilisolationstests automatisieren; WinForms-Vorschau, Abbruch, Konfliktauflösung und Rücknahme zusätzlich manuell abnehmen.

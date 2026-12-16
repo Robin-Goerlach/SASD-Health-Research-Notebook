@@ -447,3 +447,7 @@ DateTimeOffset now. Keine neue Domain-Entität, Store-Datei, Migration oder pers
 Cache. WinForms-Presenter schützt Ladegenerationen; SessionsPresenter navigiert nach
 stabiler Session-/Follow-up-ID mit abgewarteten Reads. Details: Dokument 154.
 Kalenderfälligkeit erzeugt keine Reminder. WPF bleibt unverändert buildbar.
+
+## Architekturergänzung – geplanter Health Data Import (2026-12-16)
+
+PF-MEA-008–016 spezifizieren einen späteren Importdienst unabhängig von medizinischer Auswertung und WinForms. Formatadapter (ODS/XLSX/CSV; später Foto/OCR/Geräte/App) liefern ein gemeinsames Importkandidatenmodell mit Rohwerten, Quellposition, Zeitpräzision und Einheiten. Application-Schicht orchestriert Mapping, Vorschau, Validierung, profilgebundene Dubletten-/Konfliktauflösung und explizite Freigabe. Die Persistenzschicht realisiert atomare Übernahme, Herkunft, Importhistorie und kontrollierte Rücknahme inklusive Konfliktprüfung bei nachträglichen Änderungen. WinForms ist führende UI; keine Parser oder Persistenzlogik in Dialogen. Keine Netzabhängigkeit, keine Makro-/Formelausführung und keine privaten Testdaten. Kein konkretes Schema oder Bibliothek vorab festgelegt; Details in [090](../export/090_Import_Exportkonzept.md), Tests in [105](../testing/105_Akzeptanzkriterien_Traceability_Quality_Gates.md).

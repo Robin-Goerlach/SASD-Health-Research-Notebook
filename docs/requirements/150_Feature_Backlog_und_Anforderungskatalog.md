@@ -326,3 +326,7 @@ Neu bzw. fachlich präzisiert wurden:
 - dokumentative Wechselwirkungs-/Klärungsnotizen ohne automatische Interaktionsentscheidung.
 
 Prioritätsänderung: Die WPF-Oberfläche soll kurzfristig vor zusätzlichen Fachmodulen sichtbar an die Konzept-Screenshots herangeführt werden. Die Fachmodule folgen als kleine vertikale Slices.
+
+## Ergänzung 2026-12-16 – Health Data Import
+
+S (frühe Folgeversion, kein MVP-Blocker): strukturierter lokaler ODS/XLSX/CSV-Messdatenimport statt bloßer Dateiablage; F-047 konkretisiert durch LH-F-145–148 und PF-MEA-008–015. Mapping, Vorschau, Datenqualität, profilbezogener Wiederholungsimport, Herkunft und transaktionale Rücknahme sind Bestandteil des Moduls. K: bestätigungspflichtige Erfassung handschriftlicher Protokolle und weitere Adapter (LH-F-149/PF-MEA-016). Abnahmekriterien: AC-IMP-001–008 in [105](../testing/105_Akzeptanzkriterien_Traceability_Quality_Gates.md).
